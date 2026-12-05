@@ -12,6 +12,7 @@ interface LightboxProps {
 }
 
 export function Lightbox({ open, onClose, title, caption, children }: LightboxProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
 
@@ -26,7 +27,28 @@ export function Lightbox({ open, onClose, title, caption, children }: LightboxPr
     const frame = window.requestAnimationFrame(() => closeRef.current?.focus());
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+        'button, [href], [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusable || focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     window.addEventListener("keydown", onKeyDown);
@@ -35,7 +57,7 @@ export function Lightbox({ open, onClose, title, caption, children }: LightboxPr
       window.cancelAnimationFrame(frame);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
-      previousFocus.current?.focus();
+      if (previousFocus.current?.isConnected) previousFocus.current.focus();
     };
   }, [open, onClose]);
 
@@ -56,6 +78,7 @@ export function Lightbox({ open, onClose, title, caption, children }: LightboxPr
           className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/95 p-4 backdrop-blur-md sm:p-8"
         >
           <motion.div
+            ref={dialogRef}
             initial={{ opacity: 0, scale: 0.97, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: 8 }}

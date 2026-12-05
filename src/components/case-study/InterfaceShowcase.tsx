@@ -48,7 +48,7 @@ function PendingFrame({
         {chrome === "phone" ? (
           <div
             aria-hidden="true"
-            className="absolute left-1/2 top-1/2 h-[88%] w-[58%] -translate-x-1/2 -translate-y-1/2 border border-ivory/[0.09]"
+            className="absolute left-1/2 top-1/2 h-[88%] w-[40%] -translate-x-1/2 -translate-y-1/2 border border-ivory/[0.09]"
           >
             <span className="absolute left-1/2 top-2 h-1 w-6 -translate-x-1/2 rounded-full bg-ivory/[0.12]" />
           </div>
