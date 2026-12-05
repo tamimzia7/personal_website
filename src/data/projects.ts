@@ -1,3 +1,5 @@
+import { skills, type SkillIcon } from "./skills";
+
 export type DoorPattern = "panelled" | "slatted" | "fluted" | "inlay";
 export type ArtworkVariant = "grid" | "arch" | "plinth" | "fabric";
 
@@ -7,6 +9,45 @@ export interface ProjectDoor {
   light: string;
   accent: string;
   glow: string;
+}
+
+export interface ProjectTechnology {
+  name: string;
+  icon: SkillIcon;
+  group: "Backend" | "Frontend" | "Data";
+}
+
+export interface ProjectFeature {
+  title: string;
+  description: string;
+  /** Add a real feature screenshot path once one is supplied. */
+  image: string | null;
+  alt: string;
+  tags: string[];
+}
+
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption: string;
+  device: "desktop" | "mobile";
+}
+
+export interface ProcessEntry {
+  phase: string;
+  title: string;
+  body: string;
+}
+
+export interface ProjectBrief {
+  /** Confirmed from the project name and category. */
+  what: string;
+  /** Null until a verified project brief is supplied. */
+  problem: string | null;
+  /** Null until verified user roles are supplied. */
+  users: string | null;
+  /** Confirmed from the project category. */
+  purpose: string;
 }
 
 export interface Project {
@@ -30,8 +71,36 @@ export interface Project {
     overview: string;
     status: string;
     links: { live: string | null; source: string | null };
+    brief: ProjectBrief;
+    /**
+     * The five core technologies are the portfolio's verified stack.
+     * Add project-specific tools only once they are confirmed.
+     */
+    technologies: ProjectTechnology[];
+    technologyNote: string;
+    /** Empty until real feature notes and screenshots are supplied. */
+    features: ProjectFeature[];
+    /** Empty until real product screenshots are supplied. */
+    screenshots: ProjectScreenshot[];
+    /** Empty until verified build notes are supplied. */
+    process: ProcessEntry[];
+    meta: {
+      title: string;
+      description: string;
+    };
   };
 }
+
+const coreTechnologies: ProjectTechnology[] = skills.map(({ name, icon, group }) => ({
+  name,
+  icon,
+  group,
+}));
+
+const technologyNote =
+  "The verified core stack behind the portfolio. Project-specific tools and implementation details will be added only after they are confirmed.";
+
+const pendingLinks = { live: null, source: null } as const;
 
 export const projects: Project[] = [
   {
@@ -51,9 +120,25 @@ export const projects: Project[] = [
     caseStudy: {
       summary: "A CRM and visitor management project.",
       overview:
-        "This page is reserved for the complete VisiCore study — the brief, the build and the finished product. Verified screenshots and production details will be published here rather than approximated.",
+        "VisiCore is a CRM and visitor management project by Tamim Zia. This case study is being prepared as a verified record of the product: its brief, the system beneath it and the interface people use. No feature claims, metrics or outcomes are published until they can be substantiated.",
       status: "Case study in preparation",
-      links: { live: null, source: null },
+      links: pendingLinks,
+      brief: {
+        what: "VisiCore is a CRM and visitor management project.",
+        problem: null,
+        users: null,
+        purpose: "A CRM and visitor management system.",
+      },
+      technologies: coreTechnologies,
+      technologyNote,
+      features: [],
+      screenshots: [],
+      process: [],
+      meta: {
+        title: "VisiCore — CRM & Visitor Management Case Study | Tamim Zia",
+        description:
+          "A verified case study of VisiCore, a CRM and visitor management project by full-stack developer Tamim Zia.",
+      },
     },
   },
   {
@@ -73,16 +158,32 @@ export const projects: Project[] = [
     caseStudy: {
       summary: "A service marketplace project.",
       overview:
-        "The ASTHA monograph is being prepared. It will document the marketplace as it was actually built, supported by real product imagery and approved project details once they are available.",
+        "ASTHA is a service marketplace project by Tamim Zia. The case study will document the marketplace as it was actually built — its scope, its technical foundation and the decisions that shaped it. Until that record is complete, this page remains an architectural study rather than a fabricated product story.",
       status: "Case study in preparation",
-      links: { live: null, source: null },
+      links: pendingLinks,
+      brief: {
+        what: "ASTHA is a service marketplace project.",
+        problem: null,
+        users: null,
+        purpose: "A service marketplace.",
+      },
+      technologies: coreTechnologies,
+      technologyNote,
+      features: [],
+      screenshots: [],
+      process: [],
+      meta: {
+        title: "ASTHA — Service Marketplace Case Study | Tamim Zia",
+        description:
+          "A verified case study of ASTHA, a service marketplace project by full-stack developer Tamim Zia.",
+      },
     },
   },
   {
     slug: "boutique",
     number: "03",
     name: "Boutique",
-    category: "E-Commerce",
+    category: "E-Commerce Platform",
     artwork: "plinth",
     door: {
       pattern: "fluted",
@@ -93,11 +194,27 @@ export const projects: Project[] = [
     },
     coverImage: null,
     caseStudy: {
-      summary: "An e-commerce project.",
+      summary: "An e-commerce platform project.",
       overview:
-        "This case study is currently being assembled. Real product screenshots and verified build notes will replace this visual study — no features, figures or outcomes have been invented for this page.",
+        "Boutique is an e-commerce platform project by Tamim Zia. This page is reserved for a grounded account of the storefront, its catalogue and the system behind it. Verified screenshots and implementation notes will replace the visual study as they become available.",
       status: "Case study in preparation",
-      links: { live: null, source: null },
+      links: pendingLinks,
+      brief: {
+        what: "Boutique is an e-commerce platform project.",
+        problem: null,
+        users: null,
+        purpose: "An e-commerce platform.",
+      },
+      technologies: coreTechnologies,
+      technologyNote,
+      features: [],
+      screenshots: [],
+      process: [],
+      meta: {
+        title: "Boutique — E-Commerce Platform Case Study | Tamim Zia",
+        description:
+          "A verified case study of Boutique, an e-commerce platform project by full-stack developer Tamim Zia.",
+      },
     },
   },
   {
@@ -117,9 +234,25 @@ export const projects: Project[] = [
     caseStudy: {
       summary: "A fashion e-commerce project.",
       overview:
-        "Aura Collection will be documented here with its real interface, catalogue and storefront decisions. Until approved imagery is supplied, this page presents an architectural visual study rather than a fabricated case study.",
+        "Aura Collection is a fashion e-commerce project by Tamim Zia. The finished case study will present the real interface, catalogue and storefront decisions. Until then, this page presents an architectural visual study and an honest record of what is still pending.",
       status: "Case study in preparation",
-      links: { live: null, source: null },
+      links: pendingLinks,
+      brief: {
+        what: "Aura Collection is a fashion e-commerce project.",
+        problem: null,
+        users: null,
+        purpose: "A fashion e-commerce platform.",
+      },
+      technologies: coreTechnologies,
+      technologyNote,
+      features: [],
+      screenshots: [],
+      process: [],
+      meta: {
+        title: "Aura Collection — Fashion E-Commerce Case Study | Tamim Zia",
+        description:
+          "A verified case study of Aura Collection, a fashion e-commerce project by full-stack developer Tamim Zia.",
+      },
     },
   },
 ];
@@ -131,4 +264,9 @@ export function getProject(slug: string | undefined) {
 export function getNextProject(slug: string) {
   const index = projects.findIndex((project) => project.slug === slug);
   return projects[(index + 1) % projects.length];
+}
+
+export function getPreviousProject(slug: string) {
+  const index = projects.findIndex((project) => project.slug === slug);
+  return projects[(index - 1 + projects.length) % projects.length];
 }
